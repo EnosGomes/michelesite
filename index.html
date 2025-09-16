@@ -155,6 +155,56 @@
   transform: scale(1.1);
 }
 
+/* Hero background animado */
+.hero {
+  background: linear-gradient(135deg, #8a2be2, #1e62d0);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Botões modernos */
+.cta {
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  transition: all 0.3s ease;
+}
+.cta:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(138,43,226,0.3);
+}
+
+/* Hover nos cards */
+.card, .project {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover, .project:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(20,20,30,0.1);
+}
+
+/* Inputs contato */
+.contact input, .contact textarea {
+  transition: all 0.3s ease;
+}
+.contact input:focus, .contact textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 8px rgba(138,43,226,0.3);
+}
+
+/* Header shadow ao rolar */
+header.scrolled {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: box-shadow 0.3s;
+}
+
+
 
   </style>
 </head>
@@ -431,6 +481,27 @@
         if(ev.key === 'Enter' || ev.key === ' ') alert(p.querySelector('h4').innerText + '\n\n' + p.querySelector('.muted').innerText);
       })
     });
+
+    // Header com sombra ao rolar
+window.addEventListener("scroll", () => {
+  const header = document.querySelector("header");
+  if(window.scrollY > 20) header.classList.add("scrolled");
+  else header.classList.remove("scrolled");
+});
+
+// Botão de enviar com loading fake
+const form = document.querySelector(".contact-form");
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const btn = form.querySelector("button");
+  btn.innerText = "Enviando...";
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerText = "Mensagem enviada!";
+    btn.style.background = "green";
+  }, 2000);
+});
+
 
   </script>
 
